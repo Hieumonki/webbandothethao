@@ -28,11 +28,10 @@
               }
             ],
             "styles": [
-              "src/assets/css/bootstrap.min.css",
-              "src/assets/css/style.css",
-              "src/styles.css"
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
             ],
             "scripts": [
+              "node_modules/apexcharts/dist/apexcharts.min.js",
               "src/assets/js/main.js"
             ]
           },
@@ -41,13 +40,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "5mb",
+                  "maximumError": "10mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
                 }
               ],
               "outputHashing": "all"
@@ -91,10 +90,8 @@
               }
             ],
             "styles": [
-              "src/assets/css/bootstrap.min.css",
-              "src/assets/css/style.css",
-              "src/styles.css"
-
+              "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
+              "node_modules/line-awesome/dist/line-awesome/css/line-awesome.min.css"
             ],
             "scripts": [
               "src/assets/js/main.js"

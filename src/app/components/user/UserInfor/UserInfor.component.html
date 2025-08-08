@@ -1,0 +1,125 @@
+
+  <button id="toggle-mode"><i class="fas fa-moon"></i></button>
+  <div class="profile-container">
+    <aside class="sidebar">
+      <div *ngIf="user; else loading" class="profile-summary">
+        <img [src]="user.avatar || 'https://via.placeholder.com/100'" alt="Avatar" />
+        <h2>{{ user.fullName }}</h2>
+        <p>{{ user.email }}</p>
+        <p><strong>Trạng thái:</strong> {{ user.status }}</p>
+        <button (click)="logout()">Đăng xuất</button>
+      </div>
+
+      <ng-template #loading>
+        <div class="profile-summary">
+          <p>Đang tải thông tin người dùng...</p>
+        </div>
+      </ng-template>
+
+      <nav>
+        <ul>
+          <li data-tab="orders" class="active"><i class="fas fa-box"></i> Lịch sử đơn hàng</li>
+          <li data-tab="payments"><i class="fas fa-credit-card"></i> Phương thức thanh toán</li>
+          <li data-tab="favorites"><i class="fas fa-heart"></i> Sản phẩm yêu thích</li>
+          <li data-tab="profile"><i class="fas fa-user"></i> Thông tin cá nhân</li>
+          <li data-tab="settings"><i class="fas fa-gear"></i> Cài đặt tài khoản</li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="content">
+      <!-- Orders -->
+      <section id="orders" class="tab active">
+        <h3>Lịch sử đơn hàng</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Ngày đặt</th>
+              <th>Trạng thái</th>
+              <th>Tổng tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12345</td>
+              <td>01/07/2025</td>
+              <td>Hoàn thành</td>
+              <td>₫1.200.000</td>
+            </tr>
+            <tr>
+              <td>12346</td>
+              <td>15/07/2025</td>
+              <td>Đang vận chuyển</td>
+              <td>₫850.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- Payments -->
+      <section id="payments" class="tab">
+        <h3>Phương thức thanh toán</h3>
+        <ul class="payment-list">
+          <li><i class="fab fa-cc-visa"></i> Visa •••• 1234 <button>Chỉnh sửa</button></li>
+          <li><i class="fab fa-cc-mastercard"></i> MasterCard •••• 5678 <button>Xóa</button></li>
+          <li class="add-new"><button><i class="fas fa-plus"></i> Thêm phương thức</button></li>
+        </ul>
+      </section>
+      <!-- Favorites -->
+      <section id="favorites" class="tab">
+        <h3>Sản phẩm yêu thích</h3>
+        <div class="favorite-grid">
+          <div class="item">
+            <img src="https://via.placeholder.com/100" alt="Sản phẩm A">
+            <p>Sản phẩm A</p>
+          </div>
+          <div class="item">
+            <img src="https://via.placeholder.com/100" alt="Sản phẩm B">
+            <p>Sản phẩm B</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Profile Info -->
+      <section id="profile" class="tab">
+        <h3>Thông tin cá nhân</h3>
+        <form id="profile-form" class="form-grid">
+          <div class="form-pic">
+            <img id="preview-avatar" src="https://i.imgur.com/0y0y0y0.jpg" alt="avatar">
+            <input type="file" id="avatar-input" accept="image/*">
+          </div>
+          <div class="form-fields">
+            <label>Họ và tên</label>
+            <input type="text" placeholder="Nguyễn Văn A" required>
+            <label>Email</label>
+            <input type="email" placeholder="email@example.com" required>
+            <label>Số điện thoại</label>
+            <input type="tel" placeholder="0987654321">
+            <label>Địa chỉ</label>
+            <textarea placeholder="123 Đường ABC, TP.HCM"></textarea>
+            <button type="submit">Lưu thay đổi</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="tab">
+        <h3>Cài đặt tài khoản</h3>
+        <form>
+          <div class="form-group">
+            <label>Đổi mật khẩu</label>
+            <input type="password" placeholder="Mật khẩu mới"><button>Thay đổi</button>
+          </div>
+          <div class="form-group">
+            <label>Ngôn ngữ</label>
+            <select>
+              <option>Tiếng Việt</option>
+              <option>English</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button class="btn-danger">Xóa tài khoản</button>
+          </div>
+        </form>
+      </section>
+

@@ -1,15 +1,13 @@
-import { Category } from './../models/category';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Params } from '@angular/router';
 import { Product } from '../models/product';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  url = `http://127.0.0.1:8000/v1`;
+  url = `https://backend-funsport-6e9i.onrender.com/v1`;
 
   constructor(private httpClient: HttpClient) { }
 

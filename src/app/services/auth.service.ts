@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AuthService {
-  url = `http://127.0.0.1:8000/v1`;
+  url = `https://backend-funsport-6e9i.onrender.com/v1`;
 
   constructor(private httpClient: HttpClient) { }
   checkAdmin() {
@@ -30,7 +30,7 @@ export class AuthService {
     }
   }
   isAdmin(): Promise<boolean> {
-    const promise = new Promise<boolean>((resolve, reject) => {
+    const promise = new Promise<boolean>((resolve, _reject) => {
       let jsonData = localStorage.getItem('login');
       if (jsonData) {
         if (JSON.parse(jsonData).admin == true) {

@@ -1,0 +1,166 @@
+
+    <div class="page-header">
+      <div>
+        <h1>Quản Lý Đơn Hàng</h1>
+        <small>Theo dõi các số liệu chính. Kiểm tra báo cáo và đánh giá thông tin chi tiết.</small>
+      </div>
+      <div class="header-actions">
+        <button (click)="exportData()">
+          <span class="las la-file-export"></span>
+          Export
+        </button>
+        <button (click)="openSettings()">
+          <span class="las la-tools"></span>
+          Settings
+        </button>
+      </div>
+    </div>
+
+    <div class="user-cards">
+      <div class="card-single card-color-1">
+        <div class="card-flex">
+          <div class="card-info">
+            <div class="card-head">
+              <span>Tổng đơn hàng</span>
+              <small>Tổng số đơn hàng trong hệ thống</small>
+            </div>
+            <h2>{{ totalOrders }}</h2>
+            <small>Tất cả đơn hàng</small>
+          </div>
+          <div class="card-chart success">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+        </div>
+      </div>
+      <div class="card-single card-color-2">
+        <div class="card-flex">
+          <div class="card-info">
+            <div class="card-head">
+              <span>Chờ xử lý</span>
+              <small>Đơn hàng chờ xác nhận</small>
+            </div>
+            <h2>{{ pendingOrders }}</h2>
+            <small>Cần xử lý</small>
+          </div>
+          <div class="card-chart red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+        </div>
+      </div>
+      <div class="card-single card-color-3">
+        <div class="card-flex">
+          <div class="card-info">
+            <div class="card-head">
+              <span>Đang giao</span>
+              <small>Đơn hàng đang vận chuyển</small>
+            </div>
+            <h2>{{ shippingOrders }}</h2>
+            <small>Đang giao hàng</small>
+          </div>
+          <div class="card-chart danger">
+            <i class="fa-solid fa-truck-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+      <div class="card-single card-color-4">
+        <div class="card-flex">
+          <div class="card-info">
+            <div class="card-head">
+              <span>Hoàn thành</span>
+              <small>Đơn hàng đã giao thành công</small>
+            </div>
+            <h2>{{ completedOrders }}</h2>
+            <small>Đã hoàn thành</small>
+          </div>
+          <div class="card-chart yellow">
+            <i class="fa-solid fa-check-to-slot"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters-header">
+      <div class="filters-container">
+        <div class="filters-row">
+          <div class="filter-group">
+            <label>Tìm Kiếm</label>
+            <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="Nhập mã đơn hàng hoặc tên khách hàng...">
+          </div>
+          <div class="filter-group">
+            <label>Trạng Thái</label>
+            <select [(ngModel)]="statusFilter" (ngModelChange)="applyFilters()">
+              <option value="">Tất cả trạng thái</option>
+              <option value="pending">Chờ xử lý</option>
+              <option value="inprogress">Đang xử lý</option>
+              <option value="delivered">Hoàn thành</option>
+              <option value="return">Đã hủy</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Từ Ngày</label>
+            <input type="date" [(ngModel)]="startDate" (ngModelChange)="applyFilters()">
+          </div>
+          <div class="filter-group">
+            <label>Đến Ngày</label>
+            <input type="date" [(ngModel)]="endDate" (ngModelChange)="applyFilters()">
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-primary" (click)="applyFilters()">
+              <i class="fas fa-search"></i> Tìm Kiếm
+            </button>
+            <button class="btn btn-secondary" (click)="resetFilters()">
+              <i class="fas fa-redo"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details">
+      <div class="recentOrders">
+        <div class="cardHeader">
+          <h2>Recent Orders</h2>
+          <a [routerLink]="['/orders']" class="btn">View All</a>
+        </div>
+        <div class="table-container">
+          <table class="table-warehouse">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>User</th>
+                <th>Price</th>
+                <th>Payment</th>
+                <th>Day</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="isLoading">
+                <td colspan="8" class="loading">Đang tải đơn hàng...</td>
+              </tr>
+              <tr *ngIf="!isLoading && errorMessage">
+                <td colspan="8" class="error">{{ errorMessage }}</td>
+              </tr>
+              <tr *ngIf="!isLoading && !errorMessage && filteredOrders.length === 0">
+                <td colspan="8" class="empty-state">Không có đơn hàng nào.</td>
+              </tr>
+              <tr *ngFor="let order of filteredOrders; trackBy: trackByOrderId">
+                <td>{{ order.orderId }}</td>
+                <td>{{ typeof order.productId !== 'string' ? (order.productId?.name || 'N/A') : 'N/A' }}</td>
+                <td>{{ typeof order.userId !== 'string' ? (order.userId?.name || 'N/A') : 'N/A' }}</td>
+                <td>{{ order.totalAmount | currency:'USD':'symbol' }}</td>
+                <td>{{ order.payment || 'N/A' }}</td>
+                <td>{{ order.createdAt | date:'shortDate' }}</td>
+                <td><span class="status {{ order.status }}">{{ translateStatus(order.status) }}</span></td>
+                <td>
+                  <button (click)="editOrder(order)"><i class="fa-solid fa-pen"></i></button>
+                  <button (click)="deleteOrder(order)"><i class="fa-solid fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

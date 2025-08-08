@@ -1,0 +1,69 @@
+<header class="site-header">
+  <div class="top-bar">
+    <div class="container">
+      <ul class="left-links" style=" font-family: Roboto;">
+        <li><i class="fa fa-phone"></i> +84344610973</li>
+        <li><i class="fa fa-envelope-o"></i> SHOP THỂ THAO</li>
+        <li><i class="fa fa-map-marker"></i>TP Hồ Chí Minh</li>
+      </ul>
+      <ul class="right-links">
+        <li class="account-dropdown">
+          <i class="fa fa-user"></i>
+          <select (change)="onAccountAction($event)">
+            <option disabled selected *ngIf="isLogin">Xin chào {{ isLogin.fullname }}</option>
+            <option disabled selected *ngIf="!isLogin">Tài khoản của bạn</option>
+            <option *ngIf="isADM" value="/admin/dashboard">Trang Quản Trị</option>
+            <option *ngIf="isLogin" value="/user-info">Thông tin cá nhân</option>
+            <option *ngIf="!isLogin" value="/login">Đăng nhập</option>
+            <option *ngIf="!isLogin" value="/login">Đăng ký</option>
+            <option *ngIf="isLogin" value="logout">Đăng xuất</option>
+          </select>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="main-header">
+    <div class="container header-content">
+      <!-- Logo -->
+      <a href="/" class="logo">
+        <img src="assets/img/logofun-Photoroom.png" alt="Logo" />
+      </a>
+
+      <!-- Search -->
+      <form class="search-form" (submit)="onSeach(); $event.preventDefault()">
+        <select [(ngModel)]="selectedCategory" name="category">
+          <option [ngValue]="null">Tất cả</option>
+          <option *ngFor="let category of categories" [ngValue]="category._id">{{ category.name }}</option>
+        </select>
+        <input type="text" name="keyword" placeholder="Tìm kiếm sản phẩm..." [(ngModel)]="keyword" />
+        <button type="submit"><i class="fa fa-search"></i></button>
+      </form>
+
+      <!-- Cart & Wishlist -->
+      <div class="actions">
+        <a [routerLink]="['/favorite']" routerLinkActive="router-link-active" class="wishlist">
+          <i class="fa fa-heart"></i>
+          <span class="badge">{{ favoriteCount }}</span>
+        </a>
+        <a [routerLink]="['/cart']" routerLinkActive="router-link-active" class="cart">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="badge">{{ cartQuantity }}</span>
+        </a>
+        <a href="#" class="menu-toggle"><i class="fa fa-bars"></i></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <ul>
+      <li class="active"><a routerLink="/">Trang Chủ</a></li>
+      <li><a [routerLink]="['/product']" routerLinkActive="router-link-active">Sản phẩm</a></li>
+      <li><a [routerLink]="['/news']" routerLinkActive="router-link-active">Tin tức</a></li>
+      <li><a [routerLink]="['/cart']" routerLinkActive="router-link-active">Giỏ Hàng</a></li>
+      <li><a [routerLink]="['/contact']" routerLinkActive="router-link-active">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>

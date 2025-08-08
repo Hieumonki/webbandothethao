@@ -1,0 +1,8 @@
+<div class="news-detail" *ngIf="news">
+  <h1>{{ news.title }}</h1>
+  <p class="date">{{ news.createdAt | date:'dd/MM/yyyy' }}</p>
+
+  <img *ngIf="news.image" [src]="news.image" alt="{{ news.title }}">
+
+  <div class="content" [innerHTML]="news.content"></div>
+</div>

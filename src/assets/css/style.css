@@ -519,14 +519,9 @@ img {
   background: #ddd;
 }
 
-.add-to-cart-btn {
-  background: linear-gradient(to right, #ff6f00, #ff8f00);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: background 0.3s ease, transform 0.2s;
-}
 
 .add-to-cart-btn:hover {
-  background: linear-gradient(to right, #ff8f00, #ffa000);
+  background: linear-gradient(to right, #c87202, #3c2600);
   transform: scale(1.05);
 }
 

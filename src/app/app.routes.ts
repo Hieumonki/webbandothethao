@@ -1,25 +1,67 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './components/home/home.component';
-import { ProductDetailComponent } from './components/product-detail/product-detail.component';
-import { ProductComponent } from './components/product/product.component';
-import { LoginComponent } from './components/auth/login/login.component';
-import { CartComponent } from './components/cart/cart.component';
+import { authGuard } from './guards/auth.guard';
 
-import { DasboardComponent } from './components/admin/dasboard/dasboard.component';
-import { CategoryListComponent } from './components/admin/category-list/category-list.component';
+import { HomeComponent } from './components/user/home/home.component';
+import { ProductComponent } from './components/user/product/product.component';
+import { ProductDetailComponent } from './components/user/product-detail/product-detail.component';
+import { NewsComponent } from './components/user/news/news.component';
+import { CartComponent } from './components/user/cart/cart.component';
+import { UserLayoutComponent } from './components/user/user-layout.component';
+import { LoginComponent } from './components/user/auth/login/login.component';
+import { UserInfoComponent } from './components/user/UserInfor/UserInfor.component';
+
+
+
+import { AdminLayoutComponent } from './components/admin/admin-layout.component';
+import { DashboardComponent } from './components/admin/dasboard/dasboard.component';
+import { UsersComponent } from './components/admin/users/users.component';
+import { OrdersComponent } from './components/admin/order/order.component';
+import { InventoryComponent } from './components/admin/inventory/inventory.component';
+import { ProductCategoryComponent } from './components/admin/category/product-category.component';
+import { ProductsComponent } from './components/admin/Products/Products.component';
+import { FavoriteComponent } from './components/user/favorite/favorite.component';
+import { ContactComponent } from './components/user/contact/contact.component';
+import { NewsDetailComponent } from './components/user/newsDetail/newsDetail.component';
 
 export const routes: Routes = [
-  { path: 'home', component: HomeComponent },
-  { path: 'product', component: ProductComponent },
-  { path: 'product-detail/:id', component: ProductDetailComponent },
-  { path: 'cart', component: CartComponent },
-  { path: 'login', component: LoginComponent },
+  // Layout cho người dùng
   {
-    path: 'admin', component: DasboardComponent,
+    path: '',
+    component: UserLayoutComponent,
     children: [
-      { path: 'category-list', component: CategoryListComponent },
+      { path: 'home', component: HomeComponent },
+      { path: 'product', component: ProductComponent },
+      { path: 'product-detail/:id', component: ProductDetailComponent },
+      { path: 'news', component: NewsComponent },
+      { path: 'news-detail/:id', component: NewsDetailComponent },
+      { path: 'favorite', component: FavoriteComponent },
+      { path: 'cart', component: CartComponent, canActivate: [authGuard]  },
+      { path: 'contact', component: ContactComponent },
+      { path: 'login', component: LoginComponent },
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
     ]
   },
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: '**', redirectTo: '/home' }
+
+  // Layout cho admin
+  {
+    path: 'admin',
+    component: AdminLayoutComponent,
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'users', component: UsersComponent },
+      { path: 'orders', component: OrdersComponent },
+      { path: 'inventory', component: InventoryComponent },
+      { path: 'categories', component: ProductCategoryComponent },
+      { path: 'products', component: ProductsComponent },
+      { path: 'support', component: DashboardComponent },
+      { path: '**', redirectTo: 'dashboard' }
+    ]
+  },
+
+  {
+    path: 'user-info',
+    component: UserInfoComponent,
+    canActivate: [authGuard]
+  }
 ];
