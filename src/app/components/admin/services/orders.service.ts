@@ -2,19 +2,34 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Product } from './Products.service'; // Import Product
-import { User } from './users.service'; // Import User
+import { Product } from './Products.service';
+import { User } from './users.service';
 
 export interface Order {
   orderId: string;
-  productId: string | Product; // Hỗ trợ cả _id và đối tượng
-  userId: string | User; // Hỗ trợ cả _id và đối tượng
-  totalAmount: number;
+  cartItems: { name: string; price: number; quantity: number }[];
+  customerInfo: {
+    [x: string]: string; fullName: string; phone: string; email: string
+  };
+  amount: number;
   payment: string;
   status: string;
-  category?: string;
   createdAt: string;
   selected?: boolean;
+
+  // ===== Các trường bổ sung để tránh lỗi TypeScript =====
+  productId?: string | Product;    // Có thể là ID hoặc object Product
+  userId?: string | User;          // Có thể là ID hoặc object User
+  totalAmount?: number;            // Tổng tiền
+  category?: string;               // Danh mục sản phẩm
+  productName?: string;            // Tên sản phẩm (dùng khi export)
+  customerName?: string;           // Tên khách hàng (dùng khi export)
+}
+
+// Interface mở rộng cho dữ liệu export CSV / bảng
+export interface OrderWithExtra extends Order {
+  productName: string;
+  customerName: string;
 }
 
 export interface RevenueByCategory {

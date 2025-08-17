@@ -42,7 +42,7 @@
       </div>
 
       <label>Số lượng:</label>
-      <input type="number" [(ngModel)]="quantity" min="1" />
+      <input type="number" (keydown)="blockMinus($event)" [(ngModel)]="quantity" min="1" />
 
       <div class="buttons">
         <button class="add-to-cart" (click)="addToCart(product)">Thêm vào giỏ</button>

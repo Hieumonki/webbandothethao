@@ -1,54 +1,48 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  url = `https://backend-funsport-6e9i.onrender.com/v1`;
+  private readonly url = 'https://backend-funsport-6e9i.onrender.com/v1';
 
-  constructor(private httpClient: HttpClient) { }
-  checkAdmin() {
-    let jsonData = localStorage.getItem('login');
-    if (jsonData) {
-      if (JSON.parse(jsonData).admin == true) {
-        return JSON.parse(jsonData)
-      } else {
-        return false
-      }
-    } else {
-      return false
-    }
+  constructor(private http: HttpClient) {}
+
+  /** Lấy thông tin user từ localStorage */
+  private getUser(): any | null {
+    const jsonData = localStorage.getItem('login');
+    return jsonData ? JSON.parse(jsonData) : null;
   }
 
-  checkLogin() {
-    let jsonData = localStorage.getItem('login');
-    if (jsonData) {
-      return JSON.parse(jsonData)
-    } else {
-      return false
-    }
+  /** Kiểm tra có đăng nhập hay chưa */
+  checkLogin(): any | false {
+    return this.getUser() || false;
   }
-  isAdmin(): Promise<boolean> {
-    const promise = new Promise<boolean>((resolve, _reject) => {
-      let jsonData = localStorage.getItem('login');
-      if (jsonData) {
-        if (JSON.parse(jsonData).admin == true) {
-          resolve(true)
-        } else {
-          resolve(false)
-        }
-      } else {
-        resolve(false)
-      }
+
+  /** Kiểm tra có phải admin hay không */
+  checkAdmin(): any | false {
+    const user = this.getUser();
+    return user?.admin === true ? user : false;
+  }
+
+  /** Trả về Observable<boolean> để check admin */
+  isAdmin(): Observable<boolean> {
+    return new Observable<boolean>(observer => {
+      const user = this.getUser();
+      observer.next(user?.admin === true);
+      observer.complete();
     });
-    return promise;
-  }
-  login(body: any) {
-    return this.httpClient.post(`${this.url}/account/login`, body);
   }
 
-  register(body: any) {
-    return this.httpClient.post(`${this.url}/account/add`, body);
+  /** Đăng nhập */
+  login(body: any): Observable<any> {
+    return this.http.post(`${this.url}/account/login`, body);
+  }
+
+  /** Đăng ký */
+  register(body: any): Observable<any> {
+    return this.http.post(`${this.url}/account/add`, body);
   }
 }

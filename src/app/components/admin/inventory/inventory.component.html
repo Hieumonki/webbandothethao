@@ -1,3 +1,4 @@
+
 <div class="page-header">
     <div>
         <h1>Quản lý kho hàng</h1>
@@ -156,7 +157,7 @@
                 <tbody>
                     <tr *ngFor="let order of recentOrders; trackBy: trackByOrderId">
                         <td>{{ order.orderId }}</td>
-                        <td>{{ order.categoryName || 'Không xác định' }}</td>
+                        <td>{{ order.productId?.category?.name || 'Không xác định' }}</td>
                         <td>{{ order.payment }}</td>
                         <td>
                             <span class="status" [ngClass]="order.status">
@@ -194,7 +195,7 @@
             <tbody>
                 <tr *ngFor="let order of filteredOrders; trackBy: trackByOrderId">
                     <td>{{ order.orderId }}</td>
-                    <td>{{ order.categoryName || 'Không xác định' }}</td>
+                    <td>{{ order.productId?.category?.name || 'Không xác định' }}</td>
                     <td>{{ order.payment }}</td>
                     <td>
                         <span class="status" [ngClass]="order.status">

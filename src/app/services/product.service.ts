@@ -13,6 +13,7 @@ export class ProductService {
 
   getAll(): Observable<Product[]> {
     return this.httpClient.get<Product[]>(`${this.url}/product`);
+
   }
 
 
@@ -34,6 +35,15 @@ export class ProductService {
 
     const query = queryParts.join('&');
     return this.httpClient.get(`${this.url}/product?${query}`);
+  }
+
+   getSaleProducts(): Observable<Product[]> {
+    return this.httpClient.get<Product[]>(`${this.url}/productsell`);
+  }
+
+  // ✅ Lấy sản phẩm bán chạy
+  getBestsellerProducts(): Observable<Product[]> {
+    return this.httpClient.get<Product[]>(`${this.url}/bestseller`);
   }
 
 }

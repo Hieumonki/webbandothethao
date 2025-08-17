@@ -1,0 +1,41 @@
+<div class="news-page" *ngIf="news">
+  <!-- Cột trái: Nội dung chính -->
+  <div class="news-main">
+    <h1 class="news-title">{{ news.title }}</h1>
+    <div class="news-meta">
+      <span>{{ news.createdAt | date:'dd/MM/yyyy' }}</span>
+      <span *ngIf="news.author"> - {{ news.author }}</span>
+    </div>
+
+    <div class="news-image" *ngIf="news.image">
+      <img [src]="news.image" alt="{{ news.title }}">
+      <p class="image-caption" *ngIf="news.imageCaption">{{ news.imageCaption }}</p>
+    </div>
+
+    <div class="news-content" [innerHTML]="news.content"></div>
+  </div>
+
+  <!-- Cột phải: Tin liên quan -->
+  <div class="news-sidebar">
+    <div class="sidebar-section" *ngIf="relatedNews?.length">
+      <h3>TIN TỨC LIÊN QUAN</h3>
+      <ul>
+        <li *ngFor="let item of relatedNews">
+          <a [routerLink]="['/news', item._id]">
+            <img *ngIf="item.image" [src]="item.image" alt="{{ item.title }}">
+            <span>{{ item.title }} </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section" *ngIf="hotNews?.length">
+      <h3>TIN NỔI BẬT</h3>
+      <ul>
+        <li *ngFor="let item of hotNews">
+          <a [routerLink]="['/news', item._id]">{{ item.title }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -35,14 +35,16 @@ export class ProductComponent implements OnInit {
     private favoriteService: FavoriteService
   ) {}
 
-  ngOnInit(): void {
-    this.loadProducts();
-    this.loadCategories();
+ngOnInit(): void {
+  this.loadProducts();
+  this.loadCategories();
 
-    this.favoriteService.favorites$.subscribe(data => {
-      this.favoriteProducts = data;
-    });
-  }
+  this.favoriteService.getFavorites().subscribe((data: Product[]) => {
+    this.favoriteProducts = data;
+  });
+}
+
+
 
   loadProducts(): void {
     this.route.queryParams.subscribe(params => {
@@ -70,23 +72,23 @@ export class ProductComponent implements OnInit {
     this.applyFilterAndPagination();
   }
 
-  applyFilterAndPagination(): void {
-    let filtered = [...this.originalProducts];
+applyFilterAndPagination(): void {
+  let filtered = [...this.originalProducts];
 
-    if (this.selectedCategory) {
-      filtered = filtered.filter(p => p.category === this.selectedCategory);
-    }
-
-    if (this.selectedPrice) {
-      const [min, max] = this.selectedPrice.split('-').map(Number);
-      filtered = filtered.filter(p => p.price >= min && p.price <= max);
-    }
-
-    this.products = filtered;
-    const totalPages = Math.ceil(this.products.length / this.pageSize);
-    this.totalPagesArray = Array.from({ length: totalPages }, (_, i) => i + 1);
-    this.goToPage(1);
+  if (this.selectedCategory) {
+    filtered = filtered.filter(p => p.category && p.category._id === this.selectedCategory);
   }
+
+  if (this.selectedPrice) {
+    const [min, max] = this.selectedPrice.split('-').map(Number);
+    filtered = filtered.filter(p => p.price >= min && p.price <= max);
+  }
+
+  this.products = filtered;
+  const totalPages = Math.ceil(this.products.length / this.pageSize);
+  this.totalPagesArray = Array.from({ length: totalPages }, (_, i) => i + 1);
+  this.goToPage(1);
+}
 
   goToPage(page: number): void {
     this.currentPage = page;

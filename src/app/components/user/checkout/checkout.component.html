@@ -1,0 +1,74 @@
+<section class="checkout-form">
+  <div class="container">
+    <h1>Thanh toán</h1>
+
+    <div *ngIf="cartItems.length > 0; else emptyCart" class="form-wrapper">
+      <!-- Form thông tin người nhận -->
+      <form class="checkout-inputs" [formGroup]="checkoutForm" (ngSubmit)="payWithMoMo()">
+        <div class="form-group">
+          <label for="name">Họ và tên</label>
+          <input id="name" type="text" placeholder="Nguyễn Văn A" formControlName="name" />
+          <small class="error" *ngIf="checkoutForm.get('name')?.invalid && checkoutForm.get('name')?.touched">
+            Vui lòng nhập họ và tên
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="email@example.com" formControlName="email" />
+          <small class="error" *ngIf="checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched">
+            Vui lòng nhập email hợp lệ
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại</label>
+          <input id="phone" type="tel" placeholder="09xxxxxxx" formControlName="phone" />
+          <small class="error" *ngIf="checkoutForm.get('phone')?.invalid && checkoutForm.get('phone')?.touched">
+            Vui lòng nhập số điện thoại
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Địa chỉ</label>
+          <textarea id="address" rows="3" placeholder="Số nhà, đường, quận, thành phố" formControlName="address"></textarea>
+          <small class="error" *ngIf="checkoutForm.get('address')?.invalid && checkoutForm.get('address')?.touched">
+            Vui lòng nhập địa chỉ
+          </small>
+        </div>
+
+        <!-- Tóm tắt giỏ hàng -->
+        <div class="checkout-summary">
+          <h2>Đơn hàng của bạn</h2>
+          <div class="summary-items">
+            <div class="item" *ngFor="let item of cartItems">
+              <div class="item-info">
+                <img [src]="item.image || item.product?.image" />
+                <div>
+                  <strong>{{ item.name || item.product?.name }}</strong>
+                  <span>Size: {{ item.selectedSize }}, Màu: {{ item.selectedColor }}</span>
+                </div>
+              </div>
+              <div class="item-price">{{ ((item.price || item.product?.price) * item.quantity) | number }}₫</div>
+            </div>
+          </div>
+
+          <div class="total">
+            <span>Tổng cộng:</span>
+            <span>{{ total | number }} VNĐ</span>
+          </div>
+
+          <!-- Nút thanh toán luôn bấm được -->
+          <button type="button" class="checkout-btn" (click)="payWithMoMo()">
+            Thanh toán với MoMo
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Giỏ hàng trống -->
+    <ng-template #emptyCart>
+      <p class="empty-cart">🛒 Giỏ hàng của bạn đang trống.</p>
+    </ng-template>
+  </div>
+</section>

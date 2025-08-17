@@ -21,7 +21,8 @@ import { ProductCategoryComponent } from './components/admin/category/product-ca
 import { ProductsComponent } from './components/admin/Products/Products.component';
 import { FavoriteComponent } from './components/user/favorite/favorite.component';
 import { ContactComponent } from './components/user/contact/contact.component';
-import { NewsDetailComponent } from './components/user/newsDetail/newsDetail.component';
+import { NewsDetailComponent } from './components/user/newsDetail/news-detail.component';
+import { CheckoutComponent } from './components/user/checkout/checkout.component';
 
 export const routes: Routes = [
   // Layout cho người dùng
@@ -37,7 +38,7 @@ export const routes: Routes = [
       { path: 'favorite', component: FavoriteComponent },
       { path: 'cart', component: CartComponent, canActivate: [authGuard]  },
       { path: 'contact', component: ContactComponent },
-      { path: 'login', component: LoginComponent },
+      { path: 'checkout', component: CheckoutComponent },
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ]
   },
@@ -63,5 +64,10 @@ export const routes: Routes = [
     path: 'user-info',
     component: UserInfoComponent,
     canActivate: [authGuard]
+  },
+
+    {
+    path: 'login',
+    component: LoginComponent,
   }
 ];

@@ -105,8 +105,8 @@
               <tr *ngFor="let order of recentOrders; trackBy: trackByOrderId">
                 <td><span class="indicator"></span></td>
                 <td>{{ order.orderId }}</td>
-                <td>{{ typeof order.productId !== 'string' ? (order.productId?.name || 'N/A') : 'N/A' }}</td>
-                <td>{{ typeof order.userId !== 'string' ? (order.userId?.name || 'N/A') : 'N/A' }}, Việt Nam</td>
+                <td>{{ order.cartItems?.[0]?.name }}</td>
+                <td>{{ order.customerInfo?.fullName || 'N/A' }}</td>
                 <td>{{ order.createdAt | date:'shortDate' }}</td>
                 <td>
                   <button class="apply-btn" (click)="viewOrderDetails(order)">Xem</button>

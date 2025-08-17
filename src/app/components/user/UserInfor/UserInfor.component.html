@@ -1,125 +1,155 @@
+<div class="profile-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div *ngIf="user as u" class="profile-summary">
+      <img
+        [src]="u.avatar || 'data:image/png;base64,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'"
+        alt="Avatar"
+        loading="lazy"
+      />
+      <h2>{{ u.fullName }}</h2>
+      <p>{{ u.email }}</p>
+    </div>
 
-  <button id="toggle-mode"><i class="fas fa-moon"></i></button>
-  <div class="profile-container">
-    <aside class="sidebar">
-      <div *ngIf="user; else loading" class="profile-summary">
-        <img [src]="user.avatar || 'https://via.placeholder.com/100'" alt="Avatar" />
-        <h2>{{ user.fullName }}</h2>
-        <p>{{ user.email }}</p>
-        <p><strong>Trạng thái:</strong> {{ user.status }}</p>
-        <button (click)="logout()">Đăng xuất</button>
-      </div>
+    <nav>
+      <ul>
+        <li (click)="setActiveTab('orders')" [class.active]="activeTab==='orders'">
+          <i class="fas fa-box"></i> Đơn hàng
+        </li>
+        <li (click)="setActiveTab('favorites')" [class.active]="activeTab==='favorites'">
+          <i class="fas fa-heart"></i> Yêu thích
+        </li>
+        <li (click)="setActiveTab('profile')" [class.active]="activeTab==='profile'">
+          <i class="fas fa-user"></i> Thông tin
+        </li>
+        <li (click)="setActiveTab('password')" [class.active]="activeTab==='password'">
+          <i class="fas fa-lock"></i> Đổi mật khẩu
+        </li>
+      </ul>
+    </nav>
+  </aside>
 
-      <ng-template #loading>
-        <div class="profile-summary">
-          <p>Đang tải thông tin người dùng...</p>
+  <!-- Content -->
+  <main class="content">
+    <!-- Orders -->
+    <section *ngIf="activeTab==='orders'" class="orders-tab">
+      <h3>Lịch sử đơn hàng</h3>
+
+      <ng-container *ngIf="orders?.length; else noOrders">
+        <div class="order-list">
+          <div class="order-card" *ngFor="let o of orders">
+            <div class="order-header">
+              <div><strong>Mã:</strong> {{ o.orderId }}</div>
+              <div><strong>Ngày:</strong> {{ o.createdAt | date:'dd/MM/yyyy' }}</div>
+              <div>
+                <strong>Trạng thái:</strong>
+                <span class="status"
+                      [ngClass]="{
+                        'status--pending': o.status === 'pending',
+                        'status--cancelled': o.status === 'cancelled',
+                        'status--completed': o.status === 'completed'
+                      }">
+                  {{ o.status }}
+                </span>
+              </div>
+              <div><strong>Tổng:</strong> {{ o.amount | currency:'VND' }}</div>
+            </div>
+
+            <div class="order-items" *ngIf="o.cartItems?.length; else noItems">
+              <div class="order-item" *ngFor="let item of o.cartItems">
+                <img
+                  [src]="item.image || 'https://via.placeholder.com/80'"
+                  [alt]="item.name"
+                  loading="lazy"
+                />
+                <div class="item-info">
+                  <p class="item-name">{{ item.name }}</p>
+                  <p class="item-qty">Số lượng: {{ item.quantity }}</p>
+                  <p class="item-price">{{ item.price | currency:'VND' }}</p>
+                </div>
+              </div>
+            </div>
+
+            <ng-template #noItems>
+              <div class="order-empty-items">Không có sản phẩm trong đơn này.</div>
+            </ng-template>
+
+            <!-- Nút hủy chỉ hiện 1 lần cho toàn đơn -->
+            <div class="order-actions">
+              <button
+                type="button"
+                class="btn btn-danger"
+                *ngIf="o.status !== 'cancelled' && !o.isLocked"
+                (click)="cancelOrder(o.orderId)"
+              >
+                Huỷ đơn
+              </button>
+            </div>
+          </div>
         </div>
+      </ng-container>
+
+      <ng-template #noOrders>
+        <div class="empty-state">Bạn chưa có đơn hàng nào.</div>
       </ng-template>
+    </section>
 
-      <nav>
-        <ul>
-          <li data-tab="orders" class="active"><i class="fas fa-box"></i> Lịch sử đơn hàng</li>
-          <li data-tab="payments"><i class="fas fa-credit-card"></i> Phương thức thanh toán</li>
-          <li data-tab="favorites"><i class="fas fa-heart"></i> Sản phẩm yêu thích</li>
-          <li data-tab="profile"><i class="fas fa-user"></i> Thông tin cá nhân</li>
-          <li data-tab="settings"><i class="fas fa-gear"></i> Cài đặt tài khoản</li>
-        </ul>
-      </nav>
-    </aside>
-    <main class="content">
-      <!-- Orders -->
-      <section id="orders" class="tab active">
-        <h3>Lịch sử đơn hàng</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Mã đơn</th>
-              <th>Ngày đặt</th>
-              <th>Trạng thái</th>
-              <th>Tổng tiền</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>12345</td>
-              <td>01/07/2025</td>
-              <td>Hoàn thành</td>
-              <td>₫1.200.000</td>
-            </tr>
-            <tr>
-              <td>12346</td>
-              <td>15/07/2025</td>
-              <td>Đang vận chuyển</td>
-              <td>₫850.000</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-      <!-- Payments -->
-      <section id="payments" class="tab">
-        <h3>Phương thức thanh toán</h3>
-        <ul class="payment-list">
-          <li><i class="fab fa-cc-visa"></i> Visa •••• 1234 <button>Chỉnh sửa</button></li>
-          <li><i class="fab fa-cc-mastercard"></i> MasterCard •••• 5678 <button>Xóa</button></li>
-          <li class="add-new"><button><i class="fas fa-plus"></i> Thêm phương thức</button></li>
-        </ul>
-      </section>
-      <!-- Favorites -->
-      <section id="favorites" class="tab">
-        <h3>Sản phẩm yêu thích</h3>
+    <!-- Favorites -->
+    <section *ngIf="activeTab==='favorites'" class="favorites-tab">
+      <h3>Sản phẩm yêu thích</h3>
+
+      <ng-container *ngIf="favorites?.length; else noFavs">
         <div class="favorite-grid">
-          <div class="item">
-            <img src="https://via.placeholder.com/100" alt="Sản phẩm A">
-            <p>Sản phẩm A</p>
-          </div>
-          <div class="item">
-            <img src="https://via.placeholder.com/100" alt="Sản phẩm B">
-            <p>Sản phẩm B</p>
+          <div class="item" *ngFor="let p of favorites">
+            <img
+              [src]="p.image || 'https://via.placeholder.com/200x200?text=No+Image'"
+              [alt]="p.name"
+              loading="lazy"
+            />
+            <p>{{ p.name }}</p>
+            <button type="button" class="remove-btn" (click)="removeFavorite(p._id)">Xóa</button>
           </div>
         </div>
-      </section>
+      </ng-container>
 
+      <ng-template #noFavs>
+        <div class="empty-state">Chưa có sản phẩm yêu thích nào.</div>
+      </ng-template>
+    </section>
 
-      <!-- Profile Info -->
-      <section id="profile" class="tab">
-        <h3>Thông tin cá nhân</h3>
-        <form id="profile-form" class="form-grid">
-          <div class="form-pic">
-            <img id="preview-avatar" src="https://i.imgur.com/0y0y0y0.jpg" alt="avatar">
-            <input type="file" id="avatar-input" accept="image/*">
-          </div>
-          <div class="form-fields">
-            <label>Họ và tên</label>
-            <input type="text" placeholder="Nguyễn Văn A" required>
-            <label>Email</label>
-            <input type="email" placeholder="email@example.com" required>
-            <label>Số điện thoại</label>
-            <input type="tel" placeholder="0987654321">
-            <label>Địa chỉ</label>
-            <textarea placeholder="123 Đường ABC, TP.HCM"></textarea>
-            <button type="submit">Lưu thay đổi</button>
-          </div>
-        </form>
-      </section>
+    <!-- Profile -->
+    <section *ngIf="activeTab==='profile'" class="profile-tab">
+      <h3>Thông tin cá nhân</h3>
 
-      <!-- Settings -->
-      <section id="settings" class="tab">
-        <h3>Cài đặt tài khoản</h3>
-        <form>
-          <div class="form-group">
-            <label>Đổi mật khẩu</label>
-            <input type="password" placeholder="Mật khẩu mới"><button>Thay đổi</button>
-          </div>
-          <div class="form-group">
-            <label>Ngôn ngữ</label>
-            <select>
-              <option>Tiếng Việt</option>
-              <option>English</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <button class="btn-danger">Xóa tài khoản</button>
-          </div>
-        </form>
-      </section>
+      <!-- chặn lỗi khi user chưa load -->
+      <form *ngIf="user as u" (ngSubmit)="updateProfile()">
+        <label>Họ và tên</label>
+        <input [(ngModel)]="u.fullName" name="fullName" required autocomplete="name" />
 
+        <label>Email</label>
+        <input [(ngModel)]="u.email" name="email" type="email" required autocomplete="email" />
+
+        <label>SĐT</label>
+        <input [(ngModel)]="u.phone" name="phone" autocomplete="tel" />
+
+        <label>Địa chỉ</label>
+        <textarea [(ngModel)]="u.address" name="address" rows="3"></textarea>
+
+        <button type="submit" class="save-btn">Lưu</button>
+      </form>
+    </section>
+
+    <!-- Change Password -->
+    <section *ngIf="activeTab==='password'" class="password-tab">
+      <h3>Đổi mật khẩu</h3>
+      <input
+        type="password"
+        [(ngModel)]="newPassword"
+        placeholder="Mật khẩu mới"
+        name="newPassword"
+        autocomplete="new-password"
+      />
+      <button type="button" (click)="changePassword()" class="save-btn">Thay đổi</button>
+    </section>
+  </main>
+</div>

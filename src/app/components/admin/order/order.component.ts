@@ -4,21 +4,20 @@ import { FormsModule } from '@angular/forms';
 import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
 import { RouterModule, Router } from '@angular/router';
 import { OrderService, Order } from '../services/orders.service';
-import { ProductsService, Product } from '../services/Products.service';
-import { UsersService, User } from '../services/users.service';
-import { Subscription, forkJoin, of } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
+
+type DisplayOrder = Order & { productName: string; customerName: string };
 
 @Component({
   selector: 'app-orders',
   standalone: true,
   imports: [CommonModule, FormsModule, HttpClientModule, RouterModule],
   templateUrl: './order.component.html',
-  styleUrls: ['./order.component.css']
+  styleUrls: ['./order.component.scss']
 })
 export class OrdersComponent implements OnInit, OnDestroy {
-  orders: Order[] = [];
-  filteredOrders: Order[] = [];
+  orders: DisplayOrder[] = [];
+  filteredOrders: DisplayOrder[] = [];
   searchTerm: string = '';
   statusFilter: string = '';
   startDate: string = '';
@@ -35,8 +34,6 @@ export class OrdersComponent implements OnInit, OnDestroy {
 
   constructor(
     private orderService: OrderService,
-    private productsService: ProductsService,
-    private usersService: UsersService,
     private router: Router
   ) {}
 
@@ -51,78 +48,24 @@ export class OrdersComponent implements OnInit, OnDestroy {
   loadData(): void {
     this.isLoading = true;
     this.subscriptions.add(
-      this.orderService.getOrders().pipe(
-        switchMap((orders: Order[]) => {
-          const mappedOrders = orders.map(order => ({
+      this.orderService.getOrders().subscribe({
+        next: (orders: Order[]) => {
+          this.orders = (orders ?? []).map(order => ({
             ...order,
-            selected: false
-          }));
+            productName: (order?.cartItems ?? []).map((ci: any) => ci?.name).join(', ') || 'N/A',
+            customerName: order?.customerInfo?.name || 'N/A'
+          })) as DisplayOrder[];
 
-          const productIds = [...new Set(mappedOrders
-            .filter(o => typeof o.productId === 'string')
-            .map(o => o.productId as string))];
-          const userIds = [...new Set(mappedOrders
-            .filter(o => typeof o.userId === 'string')
-            .map(o => o.userId as string))];
+          this.totalOrders = this.orders.length;
+          this.pendingOrders = this.orders.filter(o => o.status?.toLowerCase() === 'pending').length;
+          this.shippingOrders = this.orders.filter(o => o.status?.toLowerCase() === 'inprogress').length;
+          this.completedOrders = this.orders.filter(o => o.status?.toLowerCase() === 'delivered').length;
 
-          const products$ = productIds.length
-            ? forkJoin(productIds.map(id => this.productsService.getProductById(id)))
-            : of([]);
-          const users$ = userIds.length
-            ? forkJoin(userIds.map(id => this.usersService.getUserById(id)))
-            : of([]);
+          this.filteredOrders = [...this.orders];
+          this.isLoading = false;
 
-          return forkJoin({ products: products$, users: users$ }).pipe(
-            switchMap(({ products, users }: { products: Product[], users: User[] }) => {
-              const productMap = new Map<string, Product>(
-                products.map(p => [p._id, p])
-              );
-              const userMap = new Map<string, User>(
-                users.map(u => [u._id, u])
-              );
-
-              this.orders = mappedOrders.map(order => ({
-                ...order,
-                productId: typeof order.productId === 'string'
-                  ? productMap.get(order.productId) || {
-                      _id: order.productId,
-                      name: 'N/A',
-                      price: 0,
-                      category: 'N/A',
-                      image: [],
-                      quantity: 0,
-                      minStock: 0
-                    }
-                  : order.productId,
-                userId: typeof order.userId === 'string'
-                  ? userMap.get(order.userId) || {
-                      _id: order.userId,
-                      name: 'N/A',
-                      email: '',
-                      status: 'pending',
-                      spamCount: 0,
-                      cancellationCount: 0,
-                      ghostingCount: 0,
-                      orderCount: 0,
-                      returnCount: 0,
-                      selected: false
-                    }
-                  : order.userId
-              }));
-
-              this.totalOrders = this.orders.length;
-              this.pendingOrders = this.orders.filter(o => o.status === 'pending').length;
-              this.shippingOrders = this.orders.filter(o => o.status === 'inprogress').length;
-              this.completedOrders = this.orders.filter(o => o.status === 'delivered').length;
-
-              this.filteredOrders = [...this.orders];
-              this.isLoading = false;
-              console.log('OrdersComponent: Data loaded:', { orders: this.orders });
-              return of(this.orders);
-            })
-          );
-        })
-      ).subscribe({
+          console.log('OrdersComponent: Data loaded:', this.orders);
+        },
         error: (err: HttpErrorResponse) => {
           console.error('OrdersComponent: Error loading data:', err);
           this.errorMessage = 'Lỗi khi tải dữ liệu';
@@ -135,9 +78,9 @@ export class OrdersComponent implements OnInit, OnDestroy {
   applyFilters(): void {
     this.filteredOrders = this.orders.filter(order => {
       const matchesSearch = this.searchTerm
-        ? (typeof order.productId !== 'string' && order.productId?.name.toLowerCase().includes(this.searchTerm.toLowerCase())) ||
-          (typeof order.userId !== 'string' && order.userId?.name.toLowerCase().includes(this.searchTerm.toLowerCase())) ||
-          order.orderId.toLowerCase().includes(this.searchTerm.toLowerCase())
+        ? order.productName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          order.customerName.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          order.orderId?.toLowerCase().includes(this.searchTerm.toLowerCase())
         : true;
 
       const matchesStatus = this.statusFilter
@@ -167,9 +110,9 @@ export class OrdersComponent implements OnInit, OnDestroy {
   exportData(): void {
     const csv = this.filteredOrders.map(order => ({
       OrderID: order.orderId,
-      ProductName: typeof order.productId !== 'string' ? order.productId?.name || 'N/A' : 'N/A',
-      User: typeof order.userId !== 'string' ? order.userId?.name || 'N/A' : 'N/A',
-      TotalAmount: order.totalAmount || 0,
+      ProductName: order.productName,
+      User: order.customerName,
+      TotalAmount: order.amount || 0,
       Payment: order.payment || 'N/A',
       Status: this.translateStatus(order.status),
       CreatedAt: new Date(order.createdAt).toLocaleDateString('en-US')
@@ -220,7 +163,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
       delivered: 'Hoàn thành',
       return: 'Đã hủy'
     };
-    return statusMap[status] || status;
+    return statusMap[status?.toLowerCase()] || status;
   }
 
   trackByOrderId(_: number, order: Order): string {

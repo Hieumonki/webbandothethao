@@ -1,48 +1,56 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Product } from '../models/product';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class FavoriteService {
-  private favoriteList: Product[] = [];
-  private favoriteSubject = new BehaviorSubject<Product[]>([]);
+  private favoritesSubject = new BehaviorSubject<Product[]>([]);
+  favorites$ = this.favoritesSubject.asObservable();
 
-  get favorites$() {
-    return this.favoriteSubject.asObservable();
+  constructor() {}
+
+  /** Lấy danh sách sản phẩm yêu thích */
+  getFavorites(): Observable<Product[]> {
+    return this.favorites$;
   }
 
-  getFavoriteList(): Product[] {
-    return this.favoriteList;
-  }
-
-  addFavorite(product: Product): void {
-    if (!this.favoriteList.find(p => p._id === product._id)) {
-      this.favoriteList.push(product);
-      this.favoriteSubject.next(this.favoriteList);
+  /** Thêm sản phẩm vào danh sách yêu thích */
+  addFavorite(product: Product): Observable<void> {
+    const current = this.favoritesSubject.value;
+    if (!current.find((p) => p._id === product._id)) {
+      this.favoritesSubject.next([...current, product]);
     }
+    return of(void 0); // trả về observable để subscribe
   }
 
-  removeFavorite(productId: string): void {
-    this.favoriteList = this.favoriteList.filter(p => p._id !== productId);
-    this.favoriteSubject.next(this.favoriteList);
+  /** Xóa sản phẩm khỏi danh sách yêu thích */
+  removeFavorite(productId: string): Observable<void> {
+    const updated = this.favoritesSubject.value.filter(
+      (p) => p._id !== productId
+    );
+    this.favoritesSubject.next(updated);
+    return of(void 0); // ✅ để component gọi subscribe không bị lỗi
   }
 
-  toggleFavorite(product: Product): void {
-    const exists = this.favoriteList.find(p => p._id === product._id);
-    if (exists) {
-      this.removeFavorite(product._id);
+  /** Toggle thêm / xóa sản phẩm yêu thích */
+  toggleFavorite(product: Product): Observable<void> {
+    const current = this.favoritesSubject.value;
+    if (current.find((p) => p._id === product._id)) {
+      return this.removeFavorite(product._id);
     } else {
-      this.addFavorite(product);
+      return this.addFavorite(product);
     }
   }
 
+  /** Kiểm tra sản phẩm có trong danh sách yêu thích không */
   isFavorite(productId: string): boolean {
-    return this.favoriteList.some(p => p._id === productId);
+    return this.favoritesSubject.value.some((p) => p._id === productId);
   }
 
+  /** Lấy tổng số sản phẩm yêu thích */
   getCount(): number {
-    return this.favoriteList.length;
+    return this.favoritesSubject.value.length;
   }
 }

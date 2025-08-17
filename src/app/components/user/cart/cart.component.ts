@@ -4,6 +4,7 @@ import { CartItem } from '../../../models/cart-item.model';
 import { Product } from '../../../models/product';
 import { CommonModule, DecimalPipe, NgForOf, NgIf } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -17,12 +18,14 @@ export class CartComponent implements OnInit {
 
   constructor(
     private cartService: CartService,
-    private http: HttpClient
+    private http: HttpClient,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     this.cartItems = this.cartService.getItems();
     console.log('🛒 Cart:', this.cartItems);
+    localStorage.removeItem('checkoutCart');
   }
 
   removeItem(productId: string): void {
@@ -61,23 +64,10 @@ export class CartComponent implements OnInit {
       return;
     }
 
-    const body = {
-      amount: total,
-      redirectUrl: 'http://localhost:4200/thank-you'
-    };
+    // Lưu giỏ hàng tạm vào localStorage để Checkout page dùng
+    localStorage.setItem('checkoutCart', JSON.stringify(this.cartItems));
 
-    this.http.post<any>('https://backend-funsport-6e9i.onrender.com/payment', body).subscribe(
-      res => {
-        if (res && res.payUrl) {
-          window.location.href = res.payUrl;
-        } else {
-          alert('❌ Không lấy được link thanh toán MoMo.');
-        }
-      },
-      err => {
-        console.error(err);
-        alert('❌ Lỗi khi tạo thanh toán.');
-      }
-    );
+    // Điều hướng sang trang thanh toán
+    this.router.navigate(['/checkout']);
   }
 }

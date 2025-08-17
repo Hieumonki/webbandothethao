@@ -28,8 +28,8 @@ export class ProductDetailComponent implements OnInit {
   selectedSize: string = '';
   selectedColor: string = '';
 
-  sizes: string[] = [];   // ✅ Kích thước từ MongoDB
-  colors: string[] = [];  // ✅ Màu sắc từ MongoDB
+  sizes: string[] = [];
+  colors: string[] = [];
 
   quantity: number = 1;
 
@@ -55,7 +55,7 @@ export class ProductDetailComponent implements OnInit {
       if (this.product.describe) {
         this.product.describe = this.product.describe.replace(/\\n/g, '\n');
       }
-      // ✅ Parse màu sắc
+
       try {
         this.colors = Array.isArray(this.product.color)
           ? this.product.color
@@ -65,7 +65,6 @@ export class ProductDetailComponent implements OnInit {
         this.colors = [];
       }
 
-      // ✅ Parse kích thước
       try {
         this.sizes = Array.isArray(this.product.size)
           ? this.product.size
@@ -75,71 +74,83 @@ export class ProductDetailComponent implements OnInit {
         this.sizes = [];
       }
 
-
-
       this.getRelatedProducts();
     });
   }
 
-addToCart(product: Product): void {
-  // ✅ Kiểm tra đăng nhập
-  const token = localStorage.getItem('token');
-  if (!token) {
-    alert('⚠️ Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng.');
-    window.location.href = '/login'; // Hoặc dùng router.navigate(['/login']);
-    return;
+  blockMinus(event: KeyboardEvent): void {
+  if (event.key === '-' || event.key === 'Subtract') {
+    event.preventDefault();
   }
-
-  if (!this.selectedColor || !this.selectedSize) {
-    alert('⚠️ Vui lòng chọn màu và kích cỡ trước khi thêm vào giỏ.');
-    return;
-  }
-
-  const productWithOptions = {
-    ...product,
-    selectedSize: this.selectedSize,
-    selectedColor: this.selectedColor,
-    quantity: this.quantity
-  };
-
-  this.cartService.addToCart(productWithOptions);
-  alert(`✔️ Đã thêm "${product.name}" (Size: ${this.selectedSize}, Màu: ${this.selectedColor}) vào giỏ hàng!`);
 }
 
-muaNgay(product: Product): void {
-  // ✅ Kiểm tra đăng nhập
-  const token = localStorage.getItem('token');
-  if (!token) {
-    alert('⚠️ Bạn cần đăng nhập để mua hàng.');
-    window.location.href = '/login';
-    return;
-  }
 
-  if (!product.price || isNaN(+product.price)) {
-    alert('❌ Sản phẩm chưa có giá. Không thể thanh toán.');
-    return;
-  }
-
-  const body = {
-    amount: product.price,
-    redirectUrl: 'http://localhost:4200/thank-you'
-  };
-
-  this.http.post<any>('https://backend-funsport-6e9i.onrender.com/payment', body).subscribe(
-    res => {
-      if (res?.payUrl) {
-        window.location.href = res.payUrl;
-      } else {
-        alert('❌ Không lấy được link thanh toán MoMo.');
-      }
-    },
-    err => {
-      console.error(err);
-      alert('❌ Có lỗi xảy ra khi tạo thanh toán.');
+  addToCart(product: Product): void {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('⚠️ Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng.');
+      window.location.href = '/login';
+      return;
     }
-  );
-}
 
+    if (!this.selectedColor || !this.selectedSize) {
+      alert('⚠️ Vui lòng chọn màu và kích cỡ trước khi thêm vào giỏ.');
+      return;
+    }
+
+    if (this.quantity < 1) {
+      alert('⚠️ Số lượng phải lớn hơn 0.');
+      return;
+    }
+
+    const productWithOptions = {
+      ...product,
+      selectedSize: this.selectedSize,
+      selectedColor: this.selectedColor,
+      quantity: this.quantity
+    };
+
+    this.cartService.addToCart(productWithOptions);
+    alert(`✔️ Đã thêm "${product.name}" (Size: ${this.selectedSize}, Màu: ${this.selectedColor}) vào giỏ hàng!`);
+  }
+
+  muaNgay(product: Product): void {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('⚠️ Bạn cần đăng nhập để mua hàng.');
+      window.location.href = '/login';
+      return;
+    }
+
+    if (!product.price || isNaN(+product.price)) {
+      alert('❌ Sản phẩm chưa có giá. Không thể thanh toán.');
+      return;
+    }
+
+    if (this.quantity < 1) {
+      alert('⚠️ Số lượng phải lớn hơn 0.');
+      return;
+    }
+
+    const body = {
+      amount: product.price,
+      redirectUrl: 'http://localhost:4200/thank-you'
+    };
+
+    this.http.post<any>('https://backend-funsport-6e9i.onrender.com/payment', body).subscribe(
+      res => {
+        if (res?.payUrl) {
+          window.location.href = res.payUrl;
+        } else {
+          alert('❌ Không lấy được link thanh toán MoMo.');
+        }
+      },
+      err => {
+        console.error(err);
+        alert('❌ Có lỗi xảy ra khi tạo thanh toán.');
+      }
+    );
+  }
 
   getRelatedProducts(): void {
     if (!this.product?.category) return;

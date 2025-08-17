@@ -12,40 +12,43 @@ import { FavoriteService } from '../../../services/favorite.service';
   selector: 'app-header',
   standalone: true,
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css',
+  styleUrls: ['./header.component.scss'], // ✅ sửa thành styleUrls
   imports: [RouterModule, FormsModule, CommonModule]
 })
 export class HeaderComponent implements OnInit {
   keyword: string = '';
-  categories!: Category[];
+  categories: Category[] = [];
   selectedCategory: string | null = null;
-  isADM: any;
-  isLogin: any;
+  isADM: boolean = false;
+  isLogin: boolean = false;
   cartQuantity: number = 0;
   favoriteCount: number = 0;
 
   constructor(
-    private CategoryService: CategoryService,
+    private categoryService: CategoryService,
     private router: Router,
-    private AuthService: AuthService,
+    private authService: AuthService,
     private cartService: CartService,
     private favoriteService: FavoriteService
   ) {}
 
   ngOnInit(): void {
-    // ✅ DI CHUYỂN checkLogin & checkAdmin vào đây
-    this.isADM = this.AuthService.checkAdmin();
-    this.isLogin = this.AuthService.checkLogin();
+    // ✅ check login/admin
+    this.isADM = this.authService.checkAdmin();
+    this.isLogin = this.authService.checkLogin();
 
-    this.CategoryService.getAll().subscribe(data => {
+    // ✅ load categories
+    this.categoryService.getAll().subscribe(data => {
       this.categories = data as Category[];
     });
 
+    // ✅ lắng nghe số lượng giỏ hàng
     this.cartService.cartCount$.subscribe(count => {
       this.cartQuantity = count;
     });
 
-    this.favoriteService.favorites$.subscribe(favorites => {
+    // ✅ lắng nghe danh sách yêu thích qua getFavorites()
+    this.favoriteService.getFavorites().subscribe(favorites => {
       this.favoriteCount = favorites.length;
     });
   }

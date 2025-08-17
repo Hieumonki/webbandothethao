@@ -1,13 +1,14 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const AuthInterceptor: HttpInterceptorFn = (req, next) => {
-  const tokenData = localStorage.getItem('login');
-  const token = tokenData ? JSON.parse(tokenData).accessToken : null;
+  // Lấy token đã lưu khi login
+  const token = localStorage.getItem('token');
 
   if (token) {
+    // Clone request và thêm Authorization header
     const cloned = req.clone({
       setHeaders: {
-        Authorization: `Bearer ${token}`
+        Authorization: token
       }
     });
     return next(cloned);

@@ -145,7 +145,7 @@
                 <td>{{ product._id }}</td>
                 <td><img [src]="product.image || 'https://via.placeholder.com/40/60'" alt="Product image" class="product-image"></td>
                 <td>{{ product.name }}</td>
-                <td>{{ product.category }}</td>
+                <td>{{ product.category?.name }}</td>
                 <td>{{ product.price | currency:'VND':'symbol' }}</td>
                 <td><span class="status {{ product.status }}">{{ translateProductStatus(product.status) }}</span></td>
                 <td class="actions">

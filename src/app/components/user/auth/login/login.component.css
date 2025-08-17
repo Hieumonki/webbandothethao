@@ -1,85 +1,186 @@
-/* ========== BREADCRUMB ========== */
-.gray {
-  background-color: #f8f9fa;
-  padding: 15px 0;
+/* ======================= Auth Section ======================= */
+.auth-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #908989;
+  /* Hồng nhạt */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* ========== FORM CONTAINER ========== */
-.card {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-  border: 1px solid #eee;
-  border-radius: 8px;
+/* Container */
+.auth-container {
+  width: 100%;
+  max-width: 850px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
 }
 
-.card-header {
-  font-weight: 600;
-  font-size: 20px;
-  background-color: #f1f1f1;
-  border-bottom: 1px solid #ddd;
+/* Toggle Buttons */
+.auth-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+  gap: 15px;
 }
 
-.card-body {
-  padding: 20px;
+.auth-btn {
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
 }
 
-form .form-group {
+.auth-btn-login {
+  background: rgba(255, 0, 0, 0.15);
+  /* Đỏ nhạt */
+  color: #000;
+  border: 1px solid #ff4d4d;
+}
+
+.auth-btn-login:hover {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+.auth-btn-register {
+  background: rgba(0, 0, 0, 0.15);
+  /* Đen nhạt */
+  color: #000;
+  border: 1px solid #333;
+}
+
+.auth-btn-register:hover {
+  background: #000;
+  color: #fff;
+}
+
+.auth-btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #ff4d4d, #000);
+  /* Đỏ -> đen */
+  color: #fff;
+  border-radius: 30px;
+  font-size: 16px;
+  border: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.auth-btn-submit:hover {
+  opacity: 0.85;
+}
+
+/* Forms Wrapper */
+.auth-forms {
+  display: flex;
+  position: relative;
+  width: 200%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.auth-form-box {
+  width: 50%;
+  padding: 0 20px;
+}
+
+.auth-active {
+  opacity: 1;
+}
+
+.auth-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Card */
+.auth-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.auth-card-header {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #ff4d4d;
+  /* Đỏ nổi bật */
+}
+
+.auth-card-body {
+  padding: 0;
+}
+
+/* Fields */
+.auth-field {
   margin-bottom: 15px;
 }
 
-form label {
+.auth-label {
   font-weight: 500;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   display: block;
+  color: #333;
 }
 
-input.form-control {
-  border-radius: 5px;
+.auth-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
   border: 1px solid #ccc;
-  padding: 10px;
-  width: 100%;
-  transition: border-color 0.3s;
-}
-
-input.form-control:focus {
-  border-color: #007bff;
   outline: none;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* ========== BUTTONS ========== */
-button.btn {
-  padding: 10px 20px;
-  border-radius: 4px;
-  font-weight: 500;
+.auth-input:focus {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.3);
 }
 
-button[type="submit"] {
-  width: 100%;
-}
-
-/* ========== VALIDATION ========== */
-.text-danger {
+/* Error */
+.auth-error {
+  margin-top: 5px;
   font-size: 13px;
-  margin-top: 4px;
+  color: #e74c3c;
 }
 
-/* ========== SECTION MARGIN ========== */
-section.middle {
-  margin: 40px 0;
+.auth-alert-error {
+  padding: 10px;
+  background: #f8d7da;
+  color: #721c24;
+  font-size: 14px;
+  border-radius: 6px;
 }
 
-/* ========== REGISTER WRAPPER ========== */
-form.border.p-3.rounded {
-  border: 1px solid #ddd !important;
-  background-color: #fff;
+/* Row */
+.auth-row {
+  display: flex;
+  gap: 15px;
 }
 
-/* ========== RESPONSIVE ========== */
-@media screen and (max-width: 768px) {
-  .form-group.col-md-6 {
-    width: 100%;
-  }
+.half-width {
+  flex: 1;
+}
 
-  .row {
-    flex-direction: column;
-  }
+/* Animation effect */
+.auth-forms.move-left {
+  transform: translateX(-50%);
+}
+
+/* Fix khoảng cách mật khẩu và nhập lại mật khẩu */
+.auth-field.password-field+.auth-field.confirm-password-field {
+  margin-top: 15px;
 }
